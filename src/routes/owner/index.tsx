@@ -2,11 +2,6 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/owner/')({
   beforeLoad: () => {
-    throw redirect({ to: '/login' })
+    throw redirect({ to: '/owner/dashboard/pharmacies' })
   },
-  component: RouteComponent,
 })
-
-function RouteComponent() {
-  return <></>
-}

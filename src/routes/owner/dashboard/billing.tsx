@@ -1,12 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { OwnerBillingView } from '#/features/owner/components/owner-billing-view'
+import { t } from '#/lib/i18n/index'
 
 export const Route = createFileRoute('/owner/dashboard/billing')({
-  loader: () => ({
-    label: 'Pengaturan Billing',
-  }),
-  component: RouteComponent,
+  loader: () => ({ label: t('owner.nav.billing') }),
+  component: OwnerBillingView,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_owner/dashboard/billing"!</div>
-}

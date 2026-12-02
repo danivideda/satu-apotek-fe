@@ -1,33 +1,9 @@
-import { authOwnerCheck } from '#/lib/auth'
-import {
-  createFileRoute,
-  isRedirect,
-  Outlet,
-  redirect,
-} from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { requireOwnerGuest } from '#/features/auth/guards'
 
 export const Route = createFileRoute('/_public')({
   beforeLoad: async ({ context }) => {
-    console.log(`from beforeLoad public routes`)
-    try {
-      const response = await authOwnerCheck(context.queryClient)
-      if (response.ok) {
-        throw redirect({ to: '/owner/dashboard' })
-      }
-      return { response }
-    } catch (error) {
-      if (isRedirect(error)) {
-        const _redirect = error
-        throw _redirect
-      } else {
-        console.log(error)
-        throw redirect({ to: '/' })
-      }
-    }
+    await requireOwnerGuest(context.queryClient)
   },
-  component: RouteComponent,
+  component: () => <Outlet />,
 })
-
-function RouteComponent() {
-  return <Outlet />
-}

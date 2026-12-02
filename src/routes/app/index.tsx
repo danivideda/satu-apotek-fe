@@ -4,9 +4,4 @@ export const Route = createFileRoute('/app/')({
   beforeLoad: () => {
     throw redirect({ to: '/app/landing' })
   },
-  component: RouteComponent,
 })
-
-function RouteComponent() {
-  return <></>
-}
