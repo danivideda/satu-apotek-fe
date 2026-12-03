@@ -1,27 +1,17 @@
+import { createRouter, RouterProvider } from '@tanstack/react-router'
 import ReactDOM from 'react-dom/client'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
-import { routeTree } from './routeTree.gen'
-import { QueryClient } from '@tanstack/react-query'
+import { createQueryClient } from '#/lib/query-client'
+import { routeTree } from '#/routeTree.gen'
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 10_000 /* 10 seconds */,
-      refetchOnWindowFocus: false, /* disable auto-refetch when refocus to save bandwidth */
-    },
-  },
-})
+const queryClient = createQueryClient()
 
 const router = createRouter({
   routeTree,
-  defaultPreload: false,
-  scrollRestoration: true,
-  defaultStaleTime: 0,
-  defaultPreloadStaleTime: 0,
-  defaultStaleReloadMode: 'blocking',
   context: {
-    queryClient: queryClient,
+    queryClient,
   },
+  defaultPreload: 'intent',
+  scrollRestoration: true,
 })
 
 declare module '@tanstack/react-router' {
@@ -30,9 +20,9 @@ declare module '@tanstack/react-router' {
   }
 }
 
-const rootElement = document.getElementById('app')!
+const rootElement = document.getElementById('app')
 
-if (!rootElement.innerHTML) {
+if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(<RouterProvider router={router} />)
 }
