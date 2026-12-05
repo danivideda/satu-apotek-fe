@@ -186,7 +186,7 @@ export function ProductsView() {
           {isProductsPending ? (
             <div className="space-y-2">
               <Skeleton className="h-11 w-full" />
-              <Skeleton className="h-64 w-full rounded-xl" />
+              <Skeleton className="h-64 w-full" />
             </div>
           ) : isProductsError ? (
             <EmptyState
@@ -215,7 +215,7 @@ export function ProductsView() {
             />
           ) : (
             <div className="space-y-4">
-              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+              <div className="surface-card overflow-hidden">
                 <Table>
                   <TableHeader>
                     {table.getHeaderGroups().map((headerGroup) => (
@@ -302,7 +302,7 @@ function ProductUnitsPanel() {
   const { data: units = [], isPending, isError, refetch } = useQuery(productUnitsQueryOptions)
 
   if (isPending) {
-    return <Skeleton className="h-56 w-full rounded-xl" />
+    return <Skeleton className="h-56 w-full" />
   }
 
   if (isError) {
@@ -339,7 +339,7 @@ function ProductUnitsPanel() {
           {units.map((unit) => (
             <div
               key={unit.id}
-              className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5 shadow-xs"
+              className="surface-card flex items-center justify-between px-4 py-3.5"
             >
               <span className="font-medium text-foreground">{unit.name}</span>
               <code className="rounded bg-secondary px-2 py-0.5 font-mono text-xs font-semibold text-secondary-foreground">

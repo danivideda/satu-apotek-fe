@@ -44,7 +44,7 @@ export function PharmacyHomeView() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Card className="flex flex-col justify-between">
           <CardHeader>
-            <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+            <div className="mb-2 flex size-10 items-center justify-center rounded-control bg-secondary text-primary">
               <Package className="size-5" />
             </div>
             <CardTitle>{t('pharmacy.home.quickProductsTitle')}</CardTitle>
@@ -62,7 +62,7 @@ export function PharmacyHomeView() {
 
         <Card className="flex flex-col justify-between">
           <CardHeader>
-            <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+            <div className="mb-2 flex size-10 items-center justify-center rounded-control bg-secondary text-primary">
               <ShoppingCart className="size-5" />
             </div>
             <CardTitle>{t('pharmacy.home.quickSalesTitle')}</CardTitle>

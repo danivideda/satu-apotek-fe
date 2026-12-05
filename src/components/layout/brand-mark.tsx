@@ -10,7 +10,7 @@ interface BrandMarkProps {
 export function BrandMark({ subtitle, className }: BrandMarkProps) {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-control bg-primary text-primary-foreground shadow-control">
         <Cross className="size-4 stroke-[2.5]" />
       </div>
       <div className="flex flex-col leading-tight">

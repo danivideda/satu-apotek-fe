@@ -131,7 +131,7 @@ export function PharmacyDetailView({ appId }: PharmacyDetailViewProps) {
                   action={<AddStaffUserDialog appId={appId} pharmacyName={pharmacy.name} />}
                 />
               ) : (
-                <div className="overflow-hidden rounded-lg border border-border">
+                <div className="overflow-hidden rounded-surface border border-border">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -240,7 +240,7 @@ function ActivationCodeCard({ appId }: { appId: string }) {
         {isPending ? (
           <Skeleton className="h-24 w-full" />
         ) : codeData ? (
-          <div className="rounded-xl border border-border bg-muted/40 p-5 text-center">
+          <div className="rounded-surface border border-border bg-muted/40 p-5 text-center">
             <div className="flex items-center justify-center gap-3">
               <code className="font-mono text-3xl font-semibold tracking-[0.22em] text-foreground uppercase tabular-nums">
                 {codeData.code}
@@ -269,7 +269,7 @@ function ActivationCodeCard({ appId }: { appId: string }) {
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-border bg-muted/20 px-4 py-6 text-center text-sm text-muted-foreground">
+          <div className="rounded-surface border border-dashed border-border bg-muted/20 px-4 py-6 text-center text-sm text-muted-foreground">
             {t('owner.detail.codeEmpty')}
           </div>
         )}

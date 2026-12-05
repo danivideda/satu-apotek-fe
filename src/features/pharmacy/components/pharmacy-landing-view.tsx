@@ -94,8 +94,8 @@ export function PharmacyLandingView() {
 
             {isPending ? (
               <div className="space-y-2.5">
-                <Skeleton className="h-14 w-full rounded-xl" />
-                <Skeleton className="h-14 w-full rounded-xl" />
+                <Skeleton className="h-14 w-full" />
+                <Skeleton className="h-14 w-full" />
               </div>
             ) : isError || !landing ? (
               <EmptyState
@@ -131,7 +131,7 @@ export function PharmacyLandingView() {
                           setSelectedUserId((prev) => (prev === user.id ? null : user.id))
                         }
                         className={cn(
-                          'flex w-full cursor-pointer items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          'flex w-full cursor-pointer items-center justify-between rounded-surface border px-4 py-3.5 text-left transition-colors focus-ring',
                           isSelected
                             ? 'border-primary bg-accent/60 text-foreground'
                             : 'border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted/40',
@@ -159,7 +159,7 @@ export function PharmacyLandingView() {
                 {selectedUser ? (
                   <form
                     onSubmit={handleSubmit}
-                    className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-xs animate-fade-in"
+                    className="surface-card space-y-4 p-5 animate-fade-in"
                   >
                     <FormField
                       htmlFor="staff-login-password"
