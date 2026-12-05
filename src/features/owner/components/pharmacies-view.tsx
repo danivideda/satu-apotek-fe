@@ -37,7 +37,7 @@ export function PharmaciesView() {
       {isPending ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {['a', 'b', 'c'].map((slot) => (
-            <Skeleton key={`pharmacy-skeleton-${slot}`} className="h-36 rounded-xl" />
+            <Skeleton key={`pharmacy-skeleton-${slot}`} className="h-36" />
           ))}
         </div>
       ) : isError ? (
@@ -66,11 +66,11 @@ export function PharmaciesView() {
               to="/owner/dashboard/pharmacies/$appID"
               params={{ appID: pharmacy.app_id }}
               preload="intent"
-              className="group flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-xs transition-colors hover:border-primary/50 hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="surface-card group flex flex-col justify-between p-5 transition-colors hover:border-primary/50 hover:bg-accent/30 focus-ring"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-control bg-secondary text-primary">
                     <Building2 className="size-5" />
                   </div>
                   <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />

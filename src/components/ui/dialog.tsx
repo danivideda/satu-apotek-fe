@@ -17,7 +17,7 @@ export function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-foreground/40 backdrop-blur-[2px] animate-fade-in',
+        'fixed inset-0 z-50 bg-black/25 backdrop-blur-[2px] animate-fade-in',
         className,
       )}
       {...props}
@@ -36,14 +36,14 @@ export function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xl animate-scale-in focus:outline-none',
+          'fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-surface border border-surface-border bg-background p-6 text-foreground shadow-overlay animate-scale-in focus:outline-none',
           className,
         )}
         {...props}
       >
         {children}
         <DialogPrimitive.Close
-          className="absolute right-4 top-4 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="absolute right-4 top-4 rounded-control p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-ring"
           aria-label={t('common.close')}
         >
           <X className="size-4" />
@@ -77,7 +77,7 @@ export function DialogTitle({ className, ...props }: ComponentProps<typeof Dialo
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn('text-lg font-semibold leading-none tracking-tight', className)}
+      className={cn('font-heading text-lg font-medium leading-none tracking-tight', className)}
       {...props}
     />
   )

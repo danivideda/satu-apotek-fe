@@ -91,7 +91,7 @@ export function ProductDetailDialog({ product, onOpenChange }: ProductDetailDial
               <DialogDescription>{t('products.detail.title')}</DialogDescription>
             </DialogHeader>
 
-            <div className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-muted/30 p-4 text-sm">
+            <div className="grid grid-cols-2 gap-3 rounded-surface border border-border bg-muted/30 p-4 text-sm">
               <div>
                 <p className="text-xs text-muted-foreground">{t('products.detail.skuLabel')}</p>
                 <p className="mt-0.5 font-mono font-medium text-foreground">{product.sku || '—'}</p>

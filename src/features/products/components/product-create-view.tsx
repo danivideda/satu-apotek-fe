@@ -271,7 +271,7 @@ export function ProductCreateView() {
 
             <form.Field name="is_active">
               {(field) => (
-                <div className="flex items-center justify-between rounded-lg border border-border bg-muted/30 p-4">
+                <div className="flex items-center justify-between rounded-surface border border-border bg-muted/30 p-4">
                   <div className="space-y-0.5">
                     <label
                       htmlFor="product-active-switch"

@@ -17,9 +17,25 @@
     margin: 0;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Shared semantic surface & focus utilities backed by theme tokens */
+@utility surface-card {
+  @apply rounded-surface border border-surface-border bg-card text-card-foreground shadow-surface;
+}
+
+@utility focus-ring {
+  @apply focus-visible:border-ring focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring/50;
 }
 
 @media (prefers-reduced-motion: reduce) {

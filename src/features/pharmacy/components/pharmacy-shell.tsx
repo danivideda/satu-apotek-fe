@@ -44,7 +44,7 @@ export function PharmacyShell({ children }: PharmacyShellProps) {
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-16 items-center border-b border-border px-4">
+        <div className="flex h-16 items-center border-b border-sidebar-border px-4">
           <BrandMark subtitle={pharmacy?.name ?? t('brand.pharmacyApp')} />
         </div>
 
@@ -56,9 +56,9 @@ export function PharmacyShell({ children }: PharmacyShellProps) {
                 key={item.to}
                 to={item.to}
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="flex items-center gap-2.5 rounded-control px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 activeProps={{
-                  className: 'bg-accent text-accent-foreground font-semibold',
+                  className: 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold',
                 }}
               >
                 <Icon className="size-4 shrink-0" />
@@ -69,7 +69,7 @@ export function PharmacyShell({ children }: PharmacyShellProps) {
         </nav>
       </div>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-sidebar-border p-3">
         <div className="mb-2 flex items-center justify-between px-2">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-foreground">
@@ -98,7 +98,7 @@ export function PharmacyShell({ children }: PharmacyShellProps) {
 
   return (
     <div className="flex min-h-dvh bg-background">
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-card lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:block">
         <div className="sticky top-0 h-dvh">{sidebarContent}</div>
       </aside>
 
@@ -109,7 +109,7 @@ export function PharmacyShell({ children }: PharmacyShellProps) {
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-72 max-w-[80vw] border-r border-border bg-card shadow-xl">
+          <aside className="relative z-10 w-72 max-w-[80vw] border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-xl">
             <Button
               variant="ghost"
               size="icon"

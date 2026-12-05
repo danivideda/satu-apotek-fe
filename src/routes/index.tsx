@@ -35,9 +35,9 @@ function LandingPage() {
         </section>
 
         <section className="grid gap-5 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-xs">
+          <div className="surface-card flex flex-col justify-between p-6">
             <div className="space-y-3">
-              <div className="flex size-11 items-center justify-center rounded-lg bg-secondary text-primary">
+              <div className="flex size-11 items-center justify-center rounded-control bg-secondary text-primary">
                 <Building2 className="size-5" />
               </div>
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
@@ -61,9 +61,9 @@ function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-xs">
+          <div className="surface-card flex flex-col justify-between p-6">
             <div className="space-y-3">
-              <div className="flex size-11 items-center justify-center rounded-lg bg-secondary text-primary">
+              <div className="flex size-11 items-center justify-center rounded-control bg-secondary text-primary">
                 <MonitorSmartphone className="size-5" />
               </div>
               <h2 className="text-xl font-semibold tracking-tight text-foreground">

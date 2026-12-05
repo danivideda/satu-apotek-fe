@@ -47,7 +47,7 @@ export function AuthShell({
             <p className="text-sm text-muted-foreground">{description}</p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6 shadow-xs">{children}</div>
+          <div className="surface-card p-6">{children}</div>
 
           {footer ? (
             <div className="text-center text-sm text-muted-foreground">{footer}</div>

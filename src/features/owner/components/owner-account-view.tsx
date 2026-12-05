@@ -16,7 +16,7 @@ export function OwnerAccountView() {
       <PageHeader title={t('owner.account.title')} description={t('owner.account.desc')} />
 
       {isPending ? (
-        <Skeleton className="h-48 max-w-2xl rounded-xl" />
+        <Skeleton className="h-48 max-w-2xl" />
       ) : isError || !profile ? (
         <EmptyState
           icon={<User className="size-5" />}

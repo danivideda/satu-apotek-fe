@@ -56,7 +56,7 @@ export function OwnerShell({ children }: OwnerShellProps) {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="inline-flex items-center gap-2 rounded-control px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     activeProps={{
                       className: 'bg-accent text-accent-foreground font-semibold',
                     }}
@@ -71,7 +71,7 @@ export function OwnerShell({ children }: OwnerShellProps) {
 
           <div className="flex items-center gap-2">
             {profile ? (
-              <span className="hidden rounded-md bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground sm:inline-flex">
+              <span className="hidden rounded-badge bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground sm:inline-flex">
                 {profile.username}
               </span>
             ) : null}
@@ -109,7 +109,7 @@ export function OwnerShell({ children }: OwnerShellProps) {
                     to={item.to}
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
-                      'flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground',
+                      'flex items-center gap-2.5 rounded-control px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground',
                     )}
                     activeProps={{
                       className: 'bg-accent text-accent-foreground font-semibold',
